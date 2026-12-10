@@ -5,10 +5,13 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.tif_dimas.data.api.SupabaseClient
 import com.example.tif_dimas.BaseActivity
 import com.example.tif_dimas.databinding.ActivityAuthBinding
 import com.example.tif_dimas.ui.AnimasiUi
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class AuthActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAuthBinding
@@ -28,8 +31,6 @@ class AuthActivity : AppCompatActivity() {
         AnimasiUi.pop(binding.kartuLogo)
         AnimasiUi.muncul(binding.tvTitle, binding.tvSubtitle, binding.kartuForm, binding.tvFooter)
 
-        // register_pref = daftar akun hasil registrasi (tidak ikut terhapus saat logout)
-        val accountStorage = AccountStorage(this)
         // Fitur baru: dibuat di onCreate karena BiometricPrompt harus dibuat sebelum dipakai
         biometricHelper = BiometricHelper(this)
 
@@ -53,24 +54,34 @@ class AuthActivity : AppCompatActivity() {
             val username = binding.etUsername.text.toString().trim()
             val password = binding.etPassword.text.toString()
 
-            // Kondisi 1: username sama dengan password
-            val loginSamaPassword = username == password
-            // Kondisi 2: username & password cocok dengan salah satu akun di SharedPreferences
-            val loginAkunTerdaftar = accountStorage.findAccount(username, password) != null
-
             when {
                 // Cek 1: kolom kosong
                 username.isEmpty() || password.isEmpty() -> {
                     showErrorDialog("Login Gagal", "Username dan password wajib diisi.")
                 }
-                // Cek 2: memenuhi salah satu kondisi -> tawarkan sidik jari, lalu ke Home
-                loginSamaPassword || loginAkunTerdaftar -> {
+                // Kondisi 1: username sama dengan password (aturan Quiz P8)
+                username == password -> tawarkanSidikJari(username)
+                // Kondisi 2: cocok dengan akun di tabel users Supabase (Pertemuan 12)
+                else -> loginKeSupabase(username, password)
+            }
+        }
+    }
+
+    /** Pertemuan 12: GET /users?username=eq.<username>, lalu cocokkan password */
+    private fun loginKeSupabase(username: String, password: String) {
+        binding.btnLogin.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                val user = SupabaseClient.api.getUsers(username = "eq.$username").firstOrNull()
+                if (user != null && user.password == password) {
                     tawarkanSidikJari(username)
-                }
-                // Cek 3: tidak memenuhi keduanya
-                else -> {
+                } else {
                     showErrorDialog("Login Gagal", "Username atau password salah.")
                 }
+            } catch (e: Exception) {
+                showErrorDialog("Login Gagal", SupabaseClient.pesanError(e))
+            } finally {
+                binding.btnLogin.isEnabled = true
             }
         }
     }

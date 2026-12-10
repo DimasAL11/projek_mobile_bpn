@@ -45,7 +45,7 @@
         android:layout_marginHorizontal="20dp"
         android:drawablePadding="8dp"
         android:gravity="center_vertical"
-        android:text="Total 2.800 bibit di 4 lokasi pembibitan"
+        android:text="Memuat data..."
         android:textColor="@color/text_soft"
         android:textSize="14sp"
         app:drawableStartCompat="@drawable/ic_inventory"
@@ -54,7 +54,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar" />
 
-    <!-- RecyclerView: daftar stok bibit dari DataBibit.daftarStok -->
+    <!-- RecyclerView: daftar stok bibit dari tabel stok_bibit (Supabase) -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvStok"
         android:layout_width="0dp"
@@ -63,11 +63,49 @@
         android:clipToPadding="false"
         android:layoutAnimation="@anim/layout_muncul"
         android:paddingHorizontal="20dp"
-        android:paddingBottom="12dp"
+        android:paddingBottom="88dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvRingkasan"
         tools:listitem="@layout/item_stok_bibit" />
+
+    <ProgressBar
+        android:id="@+id/progressStok"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminateTint="@color/green_dark"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/rvStok"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/rvStok" />
+
+    <TextView
+        android:id="@+id/tvKosong"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Belum ada data stok.\nTekan + untuk menambah."
+        android:textColor="@color/nav_tidak_aktif"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/rvStok"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/rvStok" />
+
+    <!-- Pertemuan 12: tombol Create -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabTambah"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="20dp"
+        android:backgroundTint="@color/green_dark"
+        android:text="Tambah Stok"
+        android:textColor="@color/white"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

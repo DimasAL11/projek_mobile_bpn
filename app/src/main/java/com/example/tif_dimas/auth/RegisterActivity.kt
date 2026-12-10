@@ -6,14 +6,17 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.tif_dimas.auth.AccountStorage
+import androidx.lifecycle.lifecycleScope
+import com.example.tif_dimas.data.api.SupabaseClient
+import com.example.tif_dimas.data.model.UserModel
+import kotlinx.coroutines.launch
 import com.example.tif_dimas.databinding.ActivityRegisterBinding
 import com.example.tif_dimas.ui.AnimasiUi
 
-/** Soal 2 - halaman Registrasi: Nama, Email (terkunci), Username, Password */
+/** Soal 2 - halaman Registrasi: Nama, Email (terkunci), Username, Password
+ *  Pertemuan 12: data akun disimpan ke tabel users di Supabase */
 class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
-    private lateinit var accountStorage: AccountStorage
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,8 +34,6 @@ class RegisterActivity : AppCompatActivity() {
         AnimasiUi.mulaiGradien(binding.headerReg)
         AnimasiUi.mengambang(binding.dekor1, jarakDp = 10f, durasi = 3000L)
         AnimasiUi.muncul(binding.tvJudulReg, binding.tvSubReg, binding.kartuForm)
-
-        accountStorage = AccountStorage(this)
 
         // Email otomatis terbawa dari GmailEmailActivity
         val email = intent.getStringExtra(EXTRA_EMAIL)
@@ -62,21 +63,38 @@ class RegisterActivity : AppCompatActivity() {
                 password.length < 6 -> {
                     showErrorDialog("Registrasi Gagal", "Password minimal 6 karakter.")
                 }
-                // Validasi tambahan: username harus unik karena akun bisa lebih dari satu
-                accountStorage.isUsernameTaken(username) -> {
-                    showErrorDialog("Registrasi Gagal", "Username \"$username\" sudah dipakai akun lain.")
-                }
-                // Lolos validasi: simpan ke SharedPreferences lalu ke halaman Registrasi Berhasil
-                else -> {
-                    accountStorage.addAccount(Account(nama, email, username, password))
+                // Lolos validasi lokal: cek username ke Supabase lalu INSERT ke tabel users
+                else -> registerKeSupabase(UserModel(nama = nama, email = email, username = username, password = password))
+            }
+        }
+    }
 
-                    val intent = Intent(this, RegisterSuccessActivity::class.java)
-                    intent.putExtra(RegisterSuccessActivity.EXTRA_NAMA, nama)
-                    intent.putExtra(RegisterSuccessActivity.EXTRA_EMAIL, email)
-                    intent.putExtra(RegisterSuccessActivity.EXTRA_USERNAME, username)
-                    startActivity(intent)
-                    finish()
+    /** Pertemuan 12: Register -> POST /rest/v1/users (tabel mobile.users) */
+    private fun registerKeSupabase(user: UserModel) {
+        binding.btnRegister.isEnabled = false
+        binding.btnRegister.text = "Menyimpan..."
+        lifecycleScope.launch {
+            try {
+                // Validasi tambahan: username harus unik (cek dulu ke tabel users)
+                val sudahAda = SupabaseClient.api.getUsers(username = "eq.${user.username}")
+                if (sudahAda.isNotEmpty()) {
+                    showErrorDialog("Registrasi Gagal", "Username \"${user.username}\" sudah dipakai akun lain.")
+                    return@launch
                 }
+
+                val hasil = SupabaseClient.api.registerUser(user).first()
+
+                val intent = Intent(this@RegisterActivity, RegisterSuccessActivity::class.java)
+                intent.putExtra(RegisterSuccessActivity.EXTRA_NAMA, hasil.nama)
+                intent.putExtra(RegisterSuccessActivity.EXTRA_EMAIL, hasil.email)
+                intent.putExtra(RegisterSuccessActivity.EXTRA_USERNAME, hasil.username)
+                startActivity(intent)
+                finish()
+            } catch (e: Exception) {
+                showErrorDialog("Registrasi Gagal", SupabaseClient.pesanError(e))
+            } finally {
+                binding.btnRegister.isEnabled = true
+                binding.btnRegister.text = "Registrasi"
             }
         }
     }

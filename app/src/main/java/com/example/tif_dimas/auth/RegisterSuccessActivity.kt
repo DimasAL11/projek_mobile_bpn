@@ -5,8 +5,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.tif_dimas.data.api.SupabaseClient
 import com.example.tif_dimas.databinding.ActivityRegisterSuccessBinding
 import com.example.tif_dimas.ui.AnimasiUi
+import kotlinx.coroutines.launch
 
 /** Halaman informasi "Registrasi Berhasil" */
 class RegisterSuccessActivity : AppCompatActivity() {
@@ -36,9 +39,16 @@ class RegisterSuccessActivity : AppCompatActivity() {
         binding.tvEmail.text = "Email: $email"
         binding.tvUsername.text = "Username: $username"
 
-        // Jumlah semua akun yang tersimpan di SharedPreferences
-        val totalAkun = AccountStorage(this).countAccounts()
-        binding.tvTotalAkun.text = "Total akun terdaftar: $totalAkun"
+        // Jumlah semua akun di tabel users Supabase
+        binding.tvTotalAkun.text = "Total akun terdaftar: ..."
+        lifecycleScope.launch {
+            val total = try {
+                SupabaseClient.api.getUsers(select = "id").size.toString()
+            } catch (e: Exception) {
+                "-"
+            }
+            binding.tvTotalAkun.text = "Total akun terdaftar: $total"
+        }
 
         // Kembali ke AuthActivity (halaman Login) yang ada di bawah halaman ini
         binding.btnToLogin.setOnClickListener { finish() }

@@ -11,6 +11,12 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.example.tif_dimas.data.api.SupabaseClient
+import com.example.tif_dimas.data.model.StokBibitModel
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import com.example.tif_dimas.BaseActivity
 import com.example.tif_dimas.Beranda.Activity1
 import com.example.tif_dimas.R
@@ -63,13 +69,9 @@ class BerandaFragment : Fragment() {
         val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
         val username = sharedPref.getString("username", "Guest")
         binding.tvWelcome.text = "Halo, $username!"
-        // Angka ringkasan dihitung dari DataBibit
-        binding.tvTotalStok.text = DataBibit.formatAngka(DataBibit.totalStok())
-        binding.tvTotalAfkir.text = DataBibit.formatAngka(DataBibit.totalAfkir())
+        // Pertemuan 12: angka ringkasan & grafik dihitung dari data Supabase
         binding.tvTotalJenis.text = DataBibit.daftarJenis.size.toString()
-
-        // Fitur baru: grafik komposisi stok per fase
-        setupPieChart()
+        loadRingkasan()
         // Banner Bibit Unggul -> buka Katalog
         binding.cardBanner.setOnClickListener { bukaKatalog() }
         binding.btnLihatKatalog.setOnClickListener { bukaKatalog() }
@@ -121,21 +123,48 @@ class BerandaFragment : Fragment() {
         intent.putExtra(OnboardingActivity.EXTRA_DARI_BERANDA, true)
         startActivity(intent)
     }
-    /** Pie chart komposisi stok per fase (MPAndroidChart) */
-    private fun setupPieChart() {
-        // 1. Ubah data menjadi PieEntry: nilai = jumlah bibit, label = nama fase
-        val entries = DataBibit.stokPerFase().map { (fase, jumlah) ->
-            PieEntry(jumlah.toFloat(), fase)
+    /** Ambil stok_bibit dan bibit_afkir dari Supabase secara bersamaan */
+    private fun loadRingkasan() {
+        binding.tvTotalStok.text = "..."
+        binding.tvTotalAfkir.text = "..."
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                // coroutineScope: error dari async ikut tertangkap catch (tidak crash)
+                val (daftarStok, daftarAfkir) = coroutineScope {
+                    val stok = async { SupabaseClient.api.getStokBibit() }
+                    val afkir = async { SupabaseClient.api.getBibitAfkir() }
+                    stok.await() to afkir.await()
+                }
+                binding.tvTotalStok.text = DataBibit.formatAngka(daftarStok.sumOf { it.jumlah })
+                binding.tvTotalAfkir.text = DataBibit.formatAngka(daftarAfkir.sumOf { it.jumlah })
+                setupPieChart(daftarStok)
+            } catch (e: Exception) {
+                binding.tvTotalStok.text = "-"
+                binding.tvTotalAfkir.text = "-"
+            }
         }
+    }
+
+    /** Pie chart komposisi stok per fase (MPAndroidChart) */
+    private fun setupPieChart(daftarStok: List<StokBibitModel>) {
+        // 1. Kelompokkan per fase (urutan tetap), lalu jadikan PieEntry
+        val perFase = DataBibit.pilihanFase.associateWith { fase ->
+            daftarStok.filter { it.fase == fase }.sumOf { it.jumlah }
+        }.filterValues { it > 0 }
+        val entries = perFase.map { (fase, jumlah) -> PieEntry(jumlah.toFloat(), fase) }
+        val totalStok = daftarStok.sumOf { it.jumlah }
 
         // 2. DataSet = kumpulan entry + pengaturan tampilan potongan pie
         val dataSet = PieDataSet(entries, "").apply {
             // urutan warna = urutan fase: Pre-Nursery, Main-Nursery, Siap Tanam
-            colors = listOf(
-                ContextCompat.getColor(requireContext(), R.color.status_info),
-                ContextCompat.getColor(requireContext(), R.color.status_warning),
-                ContextCompat.getColor(requireContext(), R.color.status_ok)
-            )
+            colors = perFase.keys.map { fase ->
+                val warna = when (fase) {
+                    "Pre-Nursery" -> R.color.status_info
+                    "Main-Nursery" -> R.color.status_warning
+                    else -> R.color.status_ok
+                }
+                ContextCompat.getColor(requireContext(), warna)
+            }
             sliceSpace = 2f
             valueTextColor = Color.WHITE
             valueTextSize = 13f
@@ -149,7 +178,7 @@ class BerandaFragment : Fragment() {
         pieChart.setUsePercentValues(true)
         pieChart.description.isEnabled = false
         pieChart.setDrawEntryLabels(false) // nama fase cukup di legenda
-        pieChart.centerText = "Total\n${DataBibit.formatAngka(DataBibit.totalStok())} bibit"
+        pieChart.centerText = "Total\n${DataBibit.formatAngka(totalStok)} bibit"
         pieChart.setCenterTextSize(14f)
         pieChart.holeRadius = 52f
         pieChart.transparentCircleRadius = 56f

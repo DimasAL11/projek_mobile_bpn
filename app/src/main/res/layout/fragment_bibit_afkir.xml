@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<androidx.core.widget.NestedScrollView
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/mint"
@@ -50,7 +54,7 @@
             android:layout_marginHorizontal="20dp"
             android:drawablePadding="8dp"
             android:gravity="center_vertical"
-            android:text="Total 100 bibit tidak lolos seleksi bulan ini"
+            android:text="Memuat data..."
             android:textColor="@color/text_soft"
             android:textSize="14sp"
             app:drawableStartCompat="@drawable/ic_afkir"
@@ -67,7 +71,7 @@
             android:layoutAnimation="@anim/layout_muncul"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
-            android:paddingBottom="12dp"
+            android:paddingBottom="88dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvRingkasan">
@@ -121,413 +125,45 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <com.google.android.material.card.MaterialCardView
+            <!-- Pertemuan 12: daftar catatan afkir dari tabel bibit_afkir (Supabase) -->
+            <ProgressBar
+                android:id="@+id/progressAfkir"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="24dp"
+                android:indeterminateTint="@color/green_dark"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvKosong"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="0dp">
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:text="Belum ada catatan afkir.\nTekan + untuk menambah."
+                android:textColor="@color/nav_tidak_aktif"
+                android:visibility="gone" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <FrameLayout
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/bg_ikon_kotak"
-                            android:backgroundTint="@color/mint">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="Afkir"
-                                android:src="@drawable/ic_afkir"
-                                app:tint="@color/status_danger" />
-                        </FrameLayout>
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="12dp"
-                            android:layout_weight="1"
-                            android:text="Bibit Kerdil"
-                            android:textColor="@color/green_dark"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge"
-                            android:backgroundTint="@color/status_danger"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="3dp"
-                            android:text="45 bibit"
-                            android:textColor="@color/white"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginVertical="12dp"
-                        android:background="@color/mint" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Jenis: Tenera (DxP)"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_eco"
-                        app:drawableTint="@color/green_light" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Lokasi: Blok B2"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_inventory"
-                        app:drawableTint="@color/green_light" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Tanggal afkir: 14 Okt 2026"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_info"
-                        app:drawableTint="@color/green_light" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvAfkir"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <FrameLayout
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/bg_ikon_kotak"
-                            android:backgroundTint="@color/mint">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="Afkir"
-                                android:src="@drawable/ic_afkir"
-                                app:tint="@color/status_danger" />
-                        </FrameLayout>
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="12dp"
-                            android:layout_weight="1"
-                            android:text="Daun Abnormal"
-                            android:textColor="@color/green_dark"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge"
-                            android:backgroundTint="@color/status_danger"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="3dp"
-                            android:text="30 bibit"
-                            android:textColor="@color/white"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginVertical="12dp"
-                        android:background="@color/mint" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Jenis: Tenera (DxP)"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_eco"
-                        app:drawableTint="@color/green_light" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Lokasi: Bedengan A1"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_inventory"
-                        app:drawableTint="@color/green_light" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Tanggal afkir: 10 Okt 2026"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_info"
-                        app:drawableTint="@color/green_light" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <FrameLayout
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/bg_ikon_kotak"
-                            android:backgroundTint="@color/mint">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="Afkir"
-                                android:src="@drawable/ic_afkir"
-                                app:tint="@color/status_danger" />
-                        </FrameLayout>
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="12dp"
-                            android:layout_weight="1"
-                            android:text="Terserang Hama"
-                            android:textColor="@color/green_dark"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge"
-                            android:backgroundTint="@color/status_danger"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="3dp"
-                            android:text="18 bibit"
-                            android:textColor="@color/white"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginVertical="12dp"
-                        android:background="@color/mint" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Jenis: Tenera (DxP)"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_eco"
-                        app:drawableTint="@color/green_light" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Lokasi: Blok B3"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_inventory"
-                        app:drawableTint="@color/green_light" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Tanggal afkir: 07 Okt 2026"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_info"
-                        app:drawableTint="@color/green_light" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <FrameLayout
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/bg_ikon_kotak"
-                            android:backgroundTint="@color/mint">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="Afkir"
-                                android:src="@drawable/ic_afkir"
-                                app:tint="@color/status_danger" />
-                        </FrameLayout>
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="12dp"
-                            android:layout_weight="1"
-                            android:text="Busuk Pangkal Batang"
-                            android:textColor="@color/green_dark"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge"
-                            android:backgroundTint="@color/status_danger"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="3dp"
-                            android:text="7 bibit"
-                            android:textColor="@color/white"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginVertical="12dp"
-                        android:background="@color/mint" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Jenis: Dura"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_eco"
-                        app:drawableTint="@color/green_light" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Lokasi: Blok C1"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_inventory"
-                        app:drawableTint="@color/green_light" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:drawablePadding="8dp"
-                        android:gravity="center_vertical"
-                        android:text="Tanggal afkir: 02 Okt 2026"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        app:drawableStartCompat="@drawable/ic_info"
-                        app:drawableTint="@color/green_light" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                android:nestedScrollingEnabled="false" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>
+
+    <!-- Pertemuan 12: tombol Create -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabTambah"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:backgroundTint="@color/green_dark"
+        android:text="Tambah Afkir"
+        android:textColor="@color/white"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/white" />
+</FrameLayout>

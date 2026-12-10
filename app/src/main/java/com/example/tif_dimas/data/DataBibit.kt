@@ -1,26 +1,9 @@
 package com.example.tif_dimas.data
 
 import com.example.tif_dimas.R
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.Locale
-
-/** Satu lokasi stok bibit (sama dengan kartu di menu Stok Bibit) */
-data class StokBibit(
-    val lokasi: String,
-    val jenis: String,
-    val fase: String,
-    val jumlah: Int,
-    val umurBulan: Int
-)
-
-/** Satu catatan bibit afkir (sama dengan kartu di menu Bibit Afkir) */
-data class BibitAfkir(
-    val penyebab: String,
-    val labelGrafik: String, // label pendek untuk sumbu X grafik
-    val jenis: String,
-    val lokasi: String,
-    val jumlah: Int,
-    val tanggal: String
-)
 
 /** Satu jenis bibit (item ListView di menu Jenis Bibit) */
 data class JenisBibit(
@@ -42,24 +25,11 @@ data class ProdukBibit(
 )
 
 /**
- * Sumber data untuk grafik. Angkanya sama dengan kartu di layout,
- * sehingga grafik dihitung dari data, bukan diketik manual.
+ * Data statis Jenis Bibit & Katalog, plus fungsi format angka/tanggal.
  */
 object DataBibit {
 
-    val daftarStok = listOf(
-        StokBibit("Bedengan A1", "Tenera (DxP)", "Pre-Nursery", 1200, 2),
-        StokBibit("Blok B2", "Tenera (DxP)", "Main-Nursery", 850, 8),
-        StokBibit("Blok B3", "Tenera (DxP)", "Siap Tanam", 600, 12),
-        StokBibit("Blok C1", "Dura", "Main-Nursery", 150, 6)
-    )
-
-    val daftarAfkir = listOf(
-        BibitAfkir("Bibit Kerdil", "Kerdil", "Tenera (DxP)", "Blok B2", 45, "14 Okt 2026"),
-        BibitAfkir("Daun Abnormal", "Abnormal", "Tenera (DxP)", "Bedengan A1", 30, "10 Okt 2026"),
-        BibitAfkir("Terserang Hama", "Hama", "Tenera (DxP)", "Blok B3", 18, "07 Okt 2026"),
-        BibitAfkir("Busuk Pangkal Batang", "Busuk", "Dura", "Blok C1", 7, "02 Okt 2026")
-    )
+    // Data stok & afkir sudah pindah ke Supabase (lihat supabase/schema.sql)
 
     val daftarJenis = listOf(
         JenisBibit(
@@ -119,17 +89,20 @@ object DataBibit {
     /** Cari produk berdasarkan id (dipakai halaman Detail Bibit) */
     fun cariProduk(id: Int): ProdukBibit? = daftarProduk.find { it.id == id }
 
-    fun totalStok(): Int = daftarStok.sumOf { it.jumlah }
-
-    fun totalAfkir(): Int = daftarAfkir.sumOf { it.jumlah }
-
-    /** Jumlah stok dikelompokkan per fase, contoh: {Pre-Nursery=1200, Main-Nursery=1000, Siap Tanam=600} */
-    fun stokPerFase(): Map<String, Int> =
-        daftarStok.groupBy { it.fase }.mapValues { (_, list) -> list.sumOf { it.jumlah } }
-
     /** Format angka gaya Indonesia: 2800 -> "2.800" */
     fun formatAngka(angka: Int): String =
         String.format(Locale.forLanguageTag("id-ID"), "%,d", angka)
+
+    /** Pilihan isian form (dipakai dropdown form Stok & Afkir) */
+    val pilihanJenis = listOf("Tenera (DxP)", "Dura", "Pisifera")
+    val pilihanFase = listOf("Pre-Nursery", "Main-Nursery", "Siap Tanam")
+
+    /** Format tanggal dari Supabase: "2026-10-14" -> "14 Okt 2026" */
+    fun formatTanggal(iso: String): String = try {
+        LocalDate.parse(iso).format(DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.forLanguageTag("id-ID")))
+    } catch (e: Exception) {
+        iso
+    }
 
     /** Format harga: 15000 -> "Rp15.000" */
     fun formatRupiah(harga: Int): String = "Rp" + formatAngka(harga)
