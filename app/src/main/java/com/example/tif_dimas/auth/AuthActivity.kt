@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.tif_dimas.BaseActivity
 import com.example.tif_dimas.databinding.ActivityAuthBinding
+import com.example.tif_dimas.ui.AnimasiUi
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class AuthActivity : AppCompatActivity() {
@@ -19,6 +20,13 @@ class AuthActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAuthBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Animasi tampilan: header bergerak, hiasan melayang, logo & form muncul
+        AnimasiUi.mulaiGradien(binding.headerAuth)
+        AnimasiUi.mengambang(binding.dekor1, jarakDp = 12f, durasi = 3200L)
+        AnimasiUi.mengambang(binding.dekor2, jarakDp = 8f, durasi = 2600L, jeda = 300L)
+        AnimasiUi.pop(binding.kartuLogo)
+        AnimasiUi.muncul(binding.tvTitle, binding.tvSubtitle, binding.kartuForm, binding.tvFooter)
 
         // register_pref = daftar akun hasil registrasi (tidak ikut terhapus saat logout)
         val accountStorage = AccountStorage(this)

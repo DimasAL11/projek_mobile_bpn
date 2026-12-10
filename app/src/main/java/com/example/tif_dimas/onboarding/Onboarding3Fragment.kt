@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.tif_dimas.databinding.FragmentOnboarding3Binding
+import com.example.tif_dimas.ui.AnimasiUi
 
 /** Halaman 3 Onboarding: Catat Bibit Afkir */
 class Onboarding3Fragment : Fragment() {
@@ -18,6 +19,14 @@ class Onboarding3Fragment : Fragment() {
     ): View {
         _binding = FragmentOnboarding3Binding.inflate(inflater, container, false)
         return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        // Animasi tampilan: ilustrasi dan hiasan melayang pelan
+        AnimasiUi.mengambang(binding.frameIlustrasi, jarakDp = 10f, durasi = 2600L)
+        AnimasiUi.mengambang(binding.dekor1, jarakDp = 12f, durasi = 3400L)
+        AnimasiUi.mengambang(binding.dekor2, jarakDp = 8f, durasi = 3000L, jeda = 300L)
     }
 
     override fun onDestroyView() {

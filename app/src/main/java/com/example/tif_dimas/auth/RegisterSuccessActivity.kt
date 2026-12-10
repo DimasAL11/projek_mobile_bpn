@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.tif_dimas.databinding.ActivityRegisterSuccessBinding
+import com.example.tif_dimas.ui.AnimasiUi
 
 /** Halaman informasi "Registrasi Berhasil" */
 class RegisterSuccessActivity : AppCompatActivity() {
@@ -21,6 +22,10 @@ class RegisterSuccessActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // Animasi tampilan: ikon sukses memantul, isi muncul bergantian
+        AnimasiUi.pop(binding.frameSukses)
+        AnimasiUi.muncul(binding.tvSuccessTitle, binding.tvSuccessSub, binding.kartuAkun, binding.tvTotalAkun, binding.btnToLogin)
 
         // Data akun yang baru saja didaftarkan, dikirim dari RegisterActivity
         val nama = intent.getStringExtra(EXTRA_NAMA).orEmpty()

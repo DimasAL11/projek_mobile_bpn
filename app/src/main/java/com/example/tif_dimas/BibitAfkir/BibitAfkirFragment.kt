@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import com.example.tif_dimas.R
 import com.example.tif_dimas.data.DataBibit
 import com.example.tif_dimas.databinding.FragmentBibitAfkirBinding
+import com.example.tif_dimas.ui.AnimasiUi
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
@@ -37,6 +38,10 @@ class BibitAfkirFragment : Fragment() {
         (requireActivity() as AppCompatActivity).supportActionBar?.apply {
             title = "Bibit Afkir"
         }
+
+        // Animasi tampilan: header bergerak dan hiasan melayang
+        AnimasiUi.mulaiGradien(binding.headerAfkir)
+        AnimasiUi.mengambang(binding.dekor1, jarakDp = 10f, durasi = 3000L)
         // Fitur baru: grafik jumlah afkir per penyebab
         setupBarChart()
     }

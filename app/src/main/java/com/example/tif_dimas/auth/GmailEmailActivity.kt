@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.tif_dimas.databinding.ActivityGmailEmailBinding
+import com.example.tif_dimas.ui.AnimasiUi
 
 /** Soal 1 - halaman input email untuk Register With Gmail */
 class GmailEmailActivity : AppCompatActivity() {
@@ -24,6 +25,12 @@ class GmailEmailActivity : AppCompatActivity() {
             insets
         }
         binding.toolbar.setNavigationOnClickListener { finish() }
+
+        // Animasi tampilan: header bergerak dan form muncul
+        AnimasiUi.mulaiGradien(binding.headerGmail)
+        AnimasiUi.mengambang(binding.dekor1, jarakDp = 10f, durasi = 3000L)
+        AnimasiUi.muncul(binding.kartuForm)
+        AnimasiUi.pop(binding.frameIkon, jeda = 250L)
 
         val accountStorage = AccountStorage(this)
 

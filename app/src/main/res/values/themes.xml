@@ -5,5 +5,69 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
-    <style name="Theme.TIFDimas" parent="Base.Theme.TIFDimas" />
+    <!-- Warna Material dan animasi pindah halaman berlaku untuk mode terang & gelap -->
+    <style name="Theme.TIFDimas" parent="Base.Theme.TIFDimas">
+        <item name="colorPrimary">@color/green_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/mint</item>
+        <item name="colorOnPrimaryContainer">@color/green_dark</item>
+        <item name="colorSecondary">@color/green_light</item>
+        <item name="colorSecondaryContainer">@color/mint</item>
+        <item name="colorOnSecondaryContainer">@color/green_dark</item>
+        <item name="android:windowAnimationStyle">@style/AnimasiPindahHalaman</item>
+    </style>
+
+    <!-- Animasi saat membuka / menutup Activity -->
+    <style name="AnimasiPindahHalaman" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/geser_masuk_kanan</item>
+        <item name="android:activityOpenExitAnimation">@anim/geser_keluar_kiri</item>
+        <item name="android:activityCloseEnterAnimation">@anim/geser_masuk_kiri</item>
+        <item name="android:activityCloseExitAnimation">@anim/geser_keluar_kanan</item>
+    </style>
+
+    <!-- Kolom input modern (dipakai di Login & Registrasi) -->
+    <style name="InputModern" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/green_dark</item>
+        <item name="hintTextColor">@color/green_dark</item>
+        <item name="startIconTint">@color/green_light</item>
+        <item name="boxBackgroundColor">@color/white</item>
+    </style>
+
+    <!-- Bottom navigation modern: latar putih + indikator pil mint di menu aktif -->
+    <style name="NavBawahModern" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/white</item>
+        <item name="itemIconTint">@color/bottom_nav_item</item>
+        <item name="itemTextColor">@color/bottom_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/IndikatorNav</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="IndikatorNav" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/mint</item>
+    </style>
+
+    <!-- Chip filter putih transparan di atas header hijau -->
+    <style name="ChipFilterHeader" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_latar</item>
+        <item name="chipSurfaceColor">@android:color/transparent</item>
+        <item name="android:textColor">@color/chip_teks</item>
+        <item name="checkedIconTint">@color/green_dark</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Tombol utama -->
+    <style name="TombolUtama" parent="Widget.Material3.Button">
+        <item name="android:layout_height">56dp</item>
+        <item name="backgroundTint">@color/green_dark</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
 </resources>

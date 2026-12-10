@@ -19,7 +19,9 @@ import com.example.tif_dimas.databinding.FragmentBerandaBinding
 import android.graphics.Color
 import androidx.core.content.ContextCompat
 import com.example.tif_dimas.data.DataBibit
+import com.example.tif_dimas.katalog.KatalogActivity
 import com.example.tif_dimas.onboarding.OnboardingActivity
+import com.example.tif_dimas.ui.AnimasiUi
 import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
@@ -48,6 +50,14 @@ class BerandaFragment : Fragment() {
         // Tampilkan option menu (tombol Info) di Toolbar
         setHasOptionsMenu(true)
 
+        // Animasi tampilan: header bergerak, hiasan melayang, konten muncul bergantian
+        AnimasiUi.mulaiGradien(binding.headerBeranda)
+        AnimasiUi.mengambang(binding.dekor1, jarakDp = 12f, durasi = 3200L)
+        AnimasiUi.mengambang(binding.dekor2, jarakDp = 8f, durasi = 2600L, jeda = 300L)
+        AnimasiUi.mengambang(binding.frameBanner, jarakDp = 5f, durasi = 2200L)
+        AnimasiUi.pop(binding.kartuLogo)
+        AnimasiUi.muncul(binding.tvWelcome, binding.tvSubWelcome, binding.cardBanner, binding.tvJudulMenu)
+
         // Tampilkan username yang tersimpan saat login
         // (requireContext() karena sedang berada di Fragment)
         val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
@@ -60,6 +70,10 @@ class BerandaFragment : Fragment() {
 
         // Fitur baru: grafik komposisi stok per fase
         setupPieChart()
+        // Banner Bibit Unggul -> buka Katalog
+        binding.cardBanner.setOnClickListener { bukaKatalog() }
+        binding.btnLihatKatalog.setOnClickListener { bukaKatalog() }
+
         // Menu grid: kotak ringkasan -> pindah ke menu bottom navigation yang sesuai
         binding.cardStok.setOnClickListener {
             (requireActivity() as BaseActivity).bukaMenu(R.id.nav_stok)
@@ -95,6 +109,10 @@ class BerandaFragment : Fragment() {
             }
             else -> super.onOptionsItemSelected(item)
         }
+    }
+
+    private fun bukaKatalog() {
+        startActivity(Intent(requireContext(), KatalogActivity::class.java))
     }
 
     /** Buka Onboarding dari Beranda: tombol Mulai hanya menutup tutorial, tidak ke login */

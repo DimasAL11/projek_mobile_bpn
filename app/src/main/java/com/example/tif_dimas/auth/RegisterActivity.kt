@@ -8,6 +8,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.tif_dimas.auth.AccountStorage
 import com.example.tif_dimas.databinding.ActivityRegisterBinding
+import com.example.tif_dimas.ui.AnimasiUi
 
 /** Soal 2 - halaman Registrasi: Nama, Email (terkunci), Username, Password */
 class RegisterActivity : AppCompatActivity() {
@@ -25,6 +26,11 @@ class RegisterActivity : AppCompatActivity() {
             insets
         }
         binding.toolbar.setNavigationOnClickListener { finish() }
+
+        // Animasi tampilan: header bergerak dan form muncul
+        AnimasiUi.mulaiGradien(binding.headerReg)
+        AnimasiUi.mengambang(binding.dekor1, jarakDp = 10f, durasi = 3000L)
+        AnimasiUi.muncul(binding.tvJudulReg, binding.tvSubReg, binding.kartuForm)
 
         accountStorage = AccountStorage(this)
 

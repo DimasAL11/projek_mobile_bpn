@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.tif_dimas.auth.AuthActivity
 import com.example.tif_dimas.databinding.FragmentProfilBinding
+import com.example.tif_dimas.ui.AnimasiUi
 import com.example.tif_dimas.auth.BiometricHelper
 
 class ProfilFragment : Fragment() {
@@ -38,6 +39,12 @@ class ProfilFragment : Fragment() {
         (requireActivity() as AppCompatActivity).supportActionBar?.apply {
             title = "Profil"
         }
+
+        // Animasi tampilan: header bergerak dan hiasan melayang
+        AnimasiUi.mulaiGradien(binding.headerProfil)
+        AnimasiUi.mengambang(binding.dekor1, jarakDp = 12f, durasi = 3200L)
+        AnimasiUi.mengambang(binding.dekor2, jarakDp = 8f, durasi = 2600L, jeda = 300L)
+        AnimasiUi.pop(binding.kartuFoto)
 
         // requireContext() karena sedang berada di Fragment
         val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)

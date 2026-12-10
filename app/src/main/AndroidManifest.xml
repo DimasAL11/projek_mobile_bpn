@@ -61,6 +61,13 @@
             android:name=".onboarding.OnboardingActivity"
             android:exported="false" />
         <activity
+            android:name=".katalog.KatalogActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".katalog.DetailBibitActivity"
+            android:exported="false" />
+        <activity
             android:name=".auth.GmailEmailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

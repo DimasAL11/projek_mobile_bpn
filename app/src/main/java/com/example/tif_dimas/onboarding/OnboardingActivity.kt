@@ -3,14 +3,17 @@ package com.example.tif_dimas.onboarding
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.viewpager2.widget.ViewPager2
 import com.example.tif_dimas.BaseActivity
+import com.example.tif_dimas.R
 import com.example.tif_dimas.auth.AuthActivity
 import com.example.tif_dimas.databinding.ActivityOnboardingBinding
+import kotlin.math.abs
 
 class OnboardingActivity : AppCompatActivity() {
     private lateinit var binding: ActivityOnboardingBinding
@@ -30,6 +33,18 @@ class OnboardingActivity : AppCompatActivity() {
         val fragmentsList = listOf(Onboarding1Fragment(), Onboarding2Fragment(), Onboarding3Fragment())
         val adapter = OnboardingAdapter(this, fragmentsList)
         binding.onboardingViewPager.adapter = adapter
+
+        // Animasi geser halaman: ilustrasi bergerak lebih lambat (efek parallax), teks memudar
+        binding.onboardingViewPager.setPageTransformer { page, position ->
+            val jarak = abs(position)
+            page.findViewById<View>(R.id.frameIlustrasi)?.apply {
+                translationX = position * page.width * 0.5f
+                scaleX = 1f - jarak * 0.25f
+                scaleY = 1f - jarak * 0.25f
+            }
+            page.findViewById<View>(R.id.tvJudul)?.alpha = 1f - jarak
+            page.findViewById<View>(R.id.tvDeskripsi)?.alpha = 1f - jarak * 1.5f
+        }
 
         // Hubungkan DotsIndicator dengan ViewPager2
         binding.dotIndicator.attachTo(binding.onboardingViewPager)

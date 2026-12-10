@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.tif_dimas.data.DataBibit
 import com.example.tif_dimas.databinding.FragmentStokBibitBinding
+import com.example.tif_dimas.ui.AnimasiUi
 
 class StokBibitFragment : Fragment() {
     private var _binding: FragmentStokBibitBinding? = null
@@ -31,6 +32,10 @@ class StokBibitFragment : Fragment() {
         (requireActivity() as AppCompatActivity).supportActionBar?.apply {
             title = "Stok Bibit"
         }
+
+        // Animasi tampilan: header bergerak dan hiasan melayang
+        AnimasiUi.mulaiGradien(binding.headerStok)
+        AnimasiUi.mengambang(binding.dekor1, jarakDp = 10f, durasi = 3000L)
 
         // Ringkasan dihitung dari data, bukan diketik manual
         val daftarStok = DataBibit.daftarStok

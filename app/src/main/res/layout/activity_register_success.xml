@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/green_light"
+    android:background="@color/mint"
     android:padding="24dp"
     tools:context=".auth.RegisterSuccessActivity">
 
@@ -19,24 +19,43 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/ivSuccess"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:contentDescription="Berhasil"
-            app:srcCompat="@drawable/ic_check_circle" />
+        <!-- Ikon sukses di dalam lingkaran berlapis -->
+        <FrameLayout
+            android:id="@+id/frameSukses"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:background="@drawable/bg_ikon_lingkaran"
+            android:backgroundTint="@color/green_soft">
+
+            <FrameLayout
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_ikon_lingkaran"
+                android:backgroundTint="@color/white">
+
+                <ImageView
+                    android:id="@+id/ivSuccess"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Berhasil"
+                    app:srcCompat="@drawable/ic_check_circle" />
+            </FrameLayout>
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tvSuccessTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="20dp"
             android:text="Registrasi Berhasil"
             android:textColor="@color/green_dark"
             android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvSuccessSub"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -46,44 +65,58 @@
             android:textSize="14sp" />
 
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/kartuAkun"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp">
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="20dp">
 
                 <TextView
                     android:id="@+id/tvNama"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
                     android:text="Nama: -"
                     android:textColor="@color/text_dark"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    app:drawableStartCompat="@drawable/ic_person"
+                    app:drawableTint="@color/green_light" />
 
                 <TextView
                     android:id="@+id/tvEmail"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="10dp"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
                     android:text="Email: -"
                     android:textColor="@color/text_dark"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    app:drawableStartCompat="@drawable/ic_email"
+                    app:drawableTint="@color/green_light" />
 
                 <TextView
                     android:id="@+id/tvUsername"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="10dp"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
                     android:text="Username: -"
                     android:textColor="@color/text_dark"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    app:drawableStartCompat="@drawable/ic_lock"
+                    app:drawableTint="@color/green_light" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -92,20 +125,21 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:background="@drawable/bg_badge"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
             android:text="Total akun terdaftar: 0"
             android:textColor="@color/green_dark"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnToLogin"
+            style="@style/TombolUtama"
             android:layout_width="match_parent"
-            android:layout_height="53dp"
+            android:layout_height="56dp"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/green_dark"
-            android:text="Ke Halaman Login"
-            android:textColor="@color/white"
-            app:cornerRadius="8dp" />
+            android:text="Ke Halaman Login" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

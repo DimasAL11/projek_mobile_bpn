@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import com.example.tif_dimas.Beranda.WebViewActivity
 import com.example.tif_dimas.data.DataBibit
 import com.example.tif_dimas.databinding.FragmentJenisBibitBinding
+import com.example.tif_dimas.ui.AnimasiUi
 
 class JenisBibitFragment : Fragment() {
     private var _binding: FragmentJenisBibitBinding? = null
@@ -32,6 +33,10 @@ class JenisBibitFragment : Fragment() {
         (requireActivity() as AppCompatActivity).supportActionBar?.apply {
             title = "Jenis Bibit"
         }
+
+        // Animasi tampilan: header bergerak dan hiasan melayang
+        AnimasiUi.mulaiGradien(binding.headerJenis)
+        AnimasiUi.mengambang(binding.dekor1, jarakDp = 10f, durasi = 3000L)
 
         // ListView: pasang CustomAdapter berisi DataBibit.daftarJenis
         val daftarJenis = DataBibit.daftarJenis

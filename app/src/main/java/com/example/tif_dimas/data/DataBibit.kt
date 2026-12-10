@@ -30,6 +30,17 @@ data class JenisBibit(
     val deskripsi: List<String>
 )
 
+/** Satu produk bibit yang dijual (item Katalog dan halaman Detail Bibit) */
+data class ProdukBibit(
+    val id: Int,
+    val nama: String,
+    val varietas: String,   // dipakai untuk filter chip: DxP, Tenera, Dura
+    val harga: Int,         // harga per bibit (Rupiah)
+    val stok: Int,
+    val umurBulan: Int,
+    val deskripsi: String
+)
+
 /**
  * Sumber data untuk grafik. Angkanya sama dengan kartu di layout,
  * sehingga grafik dihitung dari data, bukan diketik manual.
@@ -75,6 +86,39 @@ object DataBibit {
         )
     )
 
+    val daftarProduk = listOf(
+        ProdukBibit(
+            1, "DxP Sriwijaya", "DxP", 15000, 250, 8,
+            "Bibit hasil persilangan Dura x Pisifera dengan produktivitas tinggi. " +
+                "Cocok untuk lahan mineral dan tahan terhadap kekeringan ringan."
+        ),
+        ProdukBibit(
+            2, "DxP PPKS", "DxP", 13500, 200, 6,
+            "Benih bersertifikat dari Pusat Penelitian Kelapa Sawit. " +
+                "Pertumbuhan seragam dan rendemen minyak tinggi."
+        ),
+        ProdukBibit(
+            3, "Tenera Unggul", "Tenera", 12500, 300, 8,
+            "Bibit Tenera dengan cangkang tipis dan daging buah tebal. " +
+                "Pilihan utama untuk perkebunan komersial."
+        ),
+        ProdukBibit(
+            4, "Tenera Siap Tanam", "Tenera", 25000, 120, 12,
+            "Bibit Tenera umur 12 bulan yang sudah lolos seleksi dan siap dipindah ke lahan."
+        ),
+        ProdukBibit(
+            5, "Dura Lokal", "Dura", 10000, 150, 6,
+            "Bibit Dura bercangkang tebal. Umumnya dipakai sebagai induk betina persilangan."
+        ),
+        ProdukBibit(
+            6, "Dura Pre-Nursery", "Dura", 7500, 180, 3,
+            "Bibit Dura fase pre-nursery dalam polybag kecil, harga lebih terjangkau."
+        )
+    )
+
+    /** Cari produk berdasarkan id (dipakai halaman Detail Bibit) */
+    fun cariProduk(id: Int): ProdukBibit? = daftarProduk.find { it.id == id }
+
     fun totalStok(): Int = daftarStok.sumOf { it.jumlah }
 
     fun totalAfkir(): Int = daftarAfkir.sumOf { it.jumlah }
@@ -86,4 +130,7 @@ object DataBibit {
     /** Format angka gaya Indonesia: 2800 -> "2.800" */
     fun formatAngka(angka: Int): String =
         String.format(Locale.forLanguageTag("id-ID"), "%,d", angka)
+
+    /** Format harga: 15000 -> "Rp15.000" */
+    fun formatRupiah(harga: Int): String = "Rp" + formatAngka(harga)
 }

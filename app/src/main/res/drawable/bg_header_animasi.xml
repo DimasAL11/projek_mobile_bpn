@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Header bergerak: 3 gradasi hijau yang berganti pelan (dijalankan lewat AnimasiUi.mulaiGradien) -->
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:oneshot="false">
+    <item android:duration="3500">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:endColor="@color/green_light"
+                android:startColor="@color/green_dark"
+                android:type="linear" />
+            <corners
+                android:bottomLeftRadius="32dp"
+                android:bottomRightRadius="32dp" />
+        </shape>
+    </item>
+    <item android:duration="3500">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:endColor="@color/status_ok"
+                android:startColor="@color/green_dark"
+                android:type="linear" />
+            <corners
+                android:bottomLeftRadius="32dp"
+                android:bottomRightRadius="32dp" />
+        </shape>
+    </item>
+    <item android:duration="3500">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="225"
+                android:endColor="@color/green_light"
+                android:startColor="@color/status_ok"
+                android:type="linear" />
+            <corners
+                android:bottomLeftRadius="32dp"
+                android:bottomRightRadius="32dp" />
+        </shape>
+    </item>
+</animation-list>

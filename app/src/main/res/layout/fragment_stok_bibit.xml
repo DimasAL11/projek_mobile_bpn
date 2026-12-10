@@ -4,14 +4,34 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/green_light"
+    android:background="@color/mint"
     tools:context=".stokbibit.StokBibitFragment">
+
+    <!-- Header gradasi bergerak -->
+    <View
+        android:id="@+id/headerStok"
+        android:layout_width="0dp"
+        android:layout_height="170dp"
+        android:background="@drawable/bg_header_animasi"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/dekor1"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_marginTop="-50dp"
+        android:layout_marginEnd="-50dp"
+        android:background="@drawable/bg_lingkaran_dekor"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/green_dark"
+        android:background="@android:color/transparent"
         app:title="Stok Bibit"
         app:titleTextColor="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
@@ -19,38 +39,31 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/tvJudul"
-        android:layout_width="wrap_content"
+        android:id="@+id/tvRingkasan"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:text="Stok Bibit"
-        android:textColor="@color/green_dark"
-        android:textSize="22sp"
-        android:textStyle="bold"
+        android:layout_marginHorizontal="20dp"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:text="Total 2.800 bibit di 4 lokasi pembibitan"
+        android:textColor="@color/text_soft"
+        android:textSize="14sp"
+        app:drawableStartCompat="@drawable/ic_inventory"
+        app:drawableTint="@color/text_soft"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar" />
-
-    <TextView
-        android:id="@+id/tvRingkasan"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Total 2.800 bibit di 4 lokasi pembibitan"
-        android:textColor="@color/text_dark"
-        android:textSize="14sp"
-        app:layout_constraintStart_toStartOf="@id/tvJudul"
-        app:layout_constraintTop_toBottomOf="@id/tvJudul" />
 
     <!-- RecyclerView: daftar stok bibit dari DataBibit.daftarStok -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvStok"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="20dp"
         android:clipToPadding="false"
-        android:paddingHorizontal="16dp"
-        android:paddingBottom="4dp"
+        android:layoutAnimation="@anim/layout_muncul"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
